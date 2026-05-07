@@ -1,0 +1,23 @@
+modules:
+  jira:projectPage:
+    - key: general-dashboard-hello-world-project-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: General Dashboard
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/445a8e02-0938-4587-9174-bc4e711fc998
+permissions:
+  scopes:
+    - read:jira-work
